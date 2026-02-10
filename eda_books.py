@@ -1,0 +1,16 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv("books_data.csv")
+print("First 5 rows:")
+print(df.head())
+print("\nDataset Info:")
+print(df.info())
+rating_count = df["Rating"].value_counts()
+print("\nRating Count:")
+print(rating_count)
+rating_count.plot(kind="bar")
+plt.title("Book Ratings Distribution")
+plt.xlabel("Rating")
+plt.ylabel("Number of Books")
+plt.savefig("ratings_distribution.png")
+plt.show()
